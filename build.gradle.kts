@@ -11,8 +11,6 @@ plugins {
 group = "nl.astraeus"
 version = "0.1.0-SNAPSHOT"
 
-val REPO_NAME = "dummy so the gitea template compiles, please remove"
-
 repositories {
     mavenCentral()
     maven {
@@ -27,6 +25,7 @@ repositories {
 dependencies {
   testImplementation(kotlin("test"))
 
+  implementation("nl.astraeus:kotlin-partials-jvm:1.2.0-SNAPSHOT")
 }
 
 tasks.register("generateVersionProperties") {
@@ -49,7 +48,7 @@ tasks.register("generateVersionProperties") {
 }
 
 application {
-  mainClass.set("nl.astraeus.template.MainKt")
+  mainClass.set("nl.astraeus.chat.MainKt")
 }
 
 tasks.test {
@@ -87,7 +86,7 @@ publishing {
     create<MavenPublication>("mavenJava") {
       from(components["java"])
       groupId = "nl.astraeus"
-      artifactId = "${REPO_NAME}"
+      artifactId = "kotlin-partials-chat"
       version = project.version.toString()
     }
   }
@@ -99,14 +98,14 @@ publishing {
 
     // Provide artifacts information requited by Maven Central
     pom {
-      name.set("${REPO_NAME}")
-      description.set("${REPO_NAME}")
-      url.set("https://gitea.astraeus.nl/rnentjes/${REPO_NAME}")
+      name.set("kotlin-partials-chat")
+      description.set("kotlin-partials-chat")
+      url.set("https://gitea.astraeus.nl/rnentjes/kotlin-partials-chat")
 
       licenses {
         license {
           name.set("MIT NonCommercial License")
-          url.set("https://gitea.astraeus.nl/rnentjes/${REPO_NAME}/src/branch/master/LICENSE.txt")
+          url.set("https://gitea.astraeus.nl/rnentjes/kotlin-partials-chat/src/branch/master/LICENSE.txt")
         }
       }
       developers {
@@ -117,14 +116,14 @@ publishing {
         }
       }
       scm {
-        url.set("https://gitea.astraeus.nl/rnentjes/${REPO_NAME}.git")
+        url.set("https://gitea.astraeus.nl/rnentjes/kotlin-partials-chat.git")
       }
     }
   }
 }
 
-var DEPLOY_DIRECTORY = "xxx.astraeus.nl"
-var LINK_NAME = "xxx"
+var DEPLOY_DIRECTORY = "chat.astraeus.nl"
+var LINK_NAME = "chat"
 
 /* Hardcoded deploy configuration */
 tasks.register<Copy>("unzipDistribution") {

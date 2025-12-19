@@ -30,8 +30,10 @@ class ChatPage(
         request.get("chat")?.let { chat ->
           if (chat.isNotBlank()) {
             chatLines.add("${session.name}: $chat")
-            while (chatLines.size > CHAT_LINES) {
-              chatLines.remove()
+            synchronized(chatLines) {
+              while (chatLines.size > CHAT_LINES) {
+                chatLines.remove()
+              }
             }
 
             for (connection in PartialsConnections.partialConnections.values) {

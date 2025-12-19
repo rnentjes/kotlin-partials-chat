@@ -6,7 +6,6 @@ import nl.astraeus.chat.version.Version
 import nl.astraeus.partials.web.PartialsPage
 import nl.astraeus.partials.web.Request
 import java.io.Serializable
-import kotlin.time.ExperimentalTime
 
 abstract class HeadPage<T : Serializable>(
   request: Request,

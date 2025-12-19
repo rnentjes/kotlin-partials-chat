@@ -104,7 +104,7 @@ publishing {
 
       licenses {
         license {
-          name.set("MIT NonCommercial License")
+          name.set("MIT License")
           url.set("https://gitea.astraeus.nl/rnentjes/kotlin-partials-chat/src/branch/master/LICENSE.txt")
         }
       }

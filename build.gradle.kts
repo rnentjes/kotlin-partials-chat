@@ -25,7 +25,7 @@ repositories {
 dependencies {
   testImplementation(kotlin("test"))
 
-  implementation("nl.astraeus:kotlin-partials-jvm:1.2.0-SNAPSHOT")
+  implementation("nl.astraeus:kotlin-partials-jvm:1.5.0")
 }
 
 tasks.register("generateVersionProperties") {
@@ -73,12 +73,6 @@ publishing {
         username = giteaUsername
         password = giteaPassword
       }
-
-      /*
-            authentication {
-              create<HttpHeaderAuthentication>("header")
-            }
-      */
     }
   }
 

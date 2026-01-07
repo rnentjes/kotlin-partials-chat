@@ -9,23 +9,16 @@ plugins {
 }
 
 group = "nl.astraeus"
-version = "0.1.0-SNAPSHOT"
+version = "1.0.0"
 
 repositories {
-    mavenCentral()
-    maven {
-        url = uri("https://gitea.astraeus.nl/api/packages/rnentjes/maven")
-    }
-    maven {
-        url = uri("https://gitea.astraeus.nl:8443/api/packages/rnentjes/maven")
-    }
-  mavenLocal()
+  mavenCentral()
 }
 
 dependencies {
   testImplementation(kotlin("test"))
 
-  implementation("nl.astraeus:kotlin-partials-jvm:1.5.0")
+  implementation("nl.astraeus:kotlin-partials:1.7.1")
 }
 
 tasks.register("generateVersionProperties") {

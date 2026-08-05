@@ -7,23 +7,13 @@ import kotlinx.html.div
 import kotlinx.html.id
 import kotlinx.html.input
 import kotlinx.html.label
-import nl.astraeus.chat.ChatSession
 import nl.astraeus.partials.web.Builder
 import nl.astraeus.partials.web.NoData
-import nl.astraeus.partials.web.Request
 import nl.astraeus.partials.web.onClick
 import nl.astraeus.partials.web.onSubmit
+import nl.astraeus.partials.web.partial
 
-class WelcomePage(
-  request: Request,
-  session: ChatSession,
-  // We don't need any data for this page
-  data: NoData,
-) : HeadPage<NoData>(
-  request,
-  session,
-  data,
-) {
+class WelcomePage : HeadPage<NoData>({ NoData() }) {
   var errorMessage: String? = null
 
   override fun process(): String? {
@@ -37,7 +27,7 @@ class WelcomePage(
           if (name.isNullOrBlank()) {
             errorMessage = "Please enter a name"
 
-            refresh("warnings")
+            update(warnings)
           } else {
             session.name = name
 
@@ -72,13 +62,15 @@ class WelcomePage(
 
         + "Enter chat"
       }
-      div("warnings") {
-        id = "warnings"
-        errorMessage?.let {
-          +it
-        }
-      }
+      partial(warnings)
     }
   }
 
+  val warnings by partial { _, _ ->
+    div("warnings") {
+      errorMessage?.let {
+        +it
+      }
+    }
+  }
 }

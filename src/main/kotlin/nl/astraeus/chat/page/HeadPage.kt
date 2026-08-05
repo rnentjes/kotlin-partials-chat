@@ -1,24 +1,21 @@
 package nl.astraeus.chat.page
 
-import kotlinx.html.*
+import kotlinx.html.head
+import kotlinx.html.id
+import kotlinx.html.link
+import kotlinx.html.title
 import nl.astraeus.chat.ChatSession
 import nl.astraeus.chat.version.Version
+import nl.astraeus.partials.web.Builder
 import nl.astraeus.partials.web.PartialsPage
-import nl.astraeus.partials.web.Request
 import java.io.Serializable
 
 abstract class HeadPage<T : Serializable>(
-  request: Request,
-  session: ChatSession,
-  data: T,
-) : PartialsPage<ChatSession, T>(
-  request,
-  session,
-  data,
-) {
+  initialData: () -> T
+) : PartialsPage<ChatSession, T>(initialData) {
   open var pageTitle: String = "Chat v.${Version.version}"
 
-  override fun HTML.head() {
+  override fun Builder.headContent() {
     head {
       id = "page-head"
       title {

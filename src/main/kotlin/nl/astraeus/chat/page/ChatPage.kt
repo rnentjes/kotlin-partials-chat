@@ -1,24 +1,27 @@
 package nl.astraeus.chat.page
 
 import io.undertow.server.HttpServerExchange
-import kotlinx.html.*
-import nl.astraeus.chat.ChatSession
-import nl.astraeus.partials.web.*
+import kotlinx.html.ButtonType
+import kotlinx.html.InputType
+import kotlinx.html.button
+import kotlinx.html.div
+import kotlinx.html.h1
+import kotlinx.html.hr
+import kotlinx.html.id
+import kotlinx.html.input
+import kotlinx.html.label
+import nl.astraeus.partials.web.Builder
+import nl.astraeus.partials.web.NoData
+import nl.astraeus.partials.web.PartialsConnections
+import nl.astraeus.partials.web.onClick
+import nl.astraeus.partials.web.onSubmit
+import nl.astraeus.partials.web.partial
 import java.util.concurrent.ConcurrentLinkedQueue
 
 const val CHAT_LINES = 25
 val chatLines = ConcurrentLinkedQueue<String>()
 
-class ChatPage(
-  request: Request,
-  session: ChatSession,
-  // We don't need any data for this page
-  data: NoData,
-) : HeadPage<NoData>(
-  request,
-  session,
-  data,
-) {
+class ChatPage : HeadPage<NoData>({ NoData() }) {
 
   override fun process(): String? {
     if (session.name.isBlank()) {
@@ -37,11 +40,11 @@ class ChatPage(
             }
 
             for (connection in PartialsConnections.partialConnections.values) {
-              connection.sendPartials({ renderChatLines() })
+              connection.sendPartial(renderChatLines)
             }
           }
         }
-        refresh("chat-input")
+        update(chatInput)
       }
     }
 
@@ -53,39 +56,42 @@ class ChatPage(
       h1 {
         + "Hello ${session.name}"
       }
-      renderChatLines()
-      div {
-        id = "chat-input"
-        label {
-          htmlFor = "name"
-          + "Chat input"
-        }
-        input {
-          type = InputType.text
-          id = "chat"
-          name = "chat"
-          value = ""
-
-          attributes["onkeydown"] = "if (event.keyCode == 13) { event.preventDefault(); this.nextElementSibling.click(); }"
-
-          onSubmit("action" to "chat-entry")
-        }
-        button {
-          type = ButtonType.button
-
-          onClick("action" to "chat-entry")
-
-          + "Chat"
-        }
-      }
+      partial(renderChatLines)
+      partial(chatInput)
     }
   }
 
+  val chatInput by partial { _, _ ->
+    div {
+      label {
+        htmlFor = "name"
+        +"Chat input"
+      }
+      input {
+        type = InputType.text
+        id = "chat"
+        name = "chat"
+        value = ""
+
+        attributes["onkeydown"] =
+          "if (event.keyCode == 13) { event.preventDefault(); this.nextElementSibling.click(); }"
+
+        onSubmit("action" to "chat-entry")
+      }
+      button {
+        type = ButtonType.button
+
+        onClick("action" to "chat-entry")
+
+        +"Chat"
+      }
+    }
+
+  }
 }
 
-private fun HtmlBlockTag.renderChatLines() {
+val renderChatLines by partial { _, _ ->
   div {
-    id = "chat-lines"
     hr { }
     for (line in chatLines) {
       div {

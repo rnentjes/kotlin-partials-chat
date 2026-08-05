@@ -3,7 +3,7 @@ import java.nio.file.Paths
 import java.util.*
 
 plugins {
-  kotlin("jvm") version "2.2.21"
+  kotlin("jvm") version "2.4.0"
   application
   `maven-publish`
 }
@@ -18,7 +18,7 @@ repositories {
 dependencies {
   testImplementation(kotlin("test"))
 
-  implementation("nl.astraeus:kotlin-partials:1.7.1")
+  implementation("nl.astraeus:kotlin-partials:4.2.2")
 }
 
 tasks.register("generateVersionProperties") {
